@@ -20,7 +20,7 @@ spec:
           image: 301142908948.dkr.ecr.us-east-1.amazonaws.com/pizza-backend:17
           imagePullPolicy: Always
           ports:
-            - containerPort: 9090
+            - containerPort: 8080
           envFrom:
             - configMapRef:
                 name: pizza-backend-config
