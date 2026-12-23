@@ -13,4 +13,4 @@ spec:
     - nfsvers=4.1
   nfs:
     server: 172.31.16.57
-    path: /exports/pizza-uploads
+    path: /pizza-uploads
