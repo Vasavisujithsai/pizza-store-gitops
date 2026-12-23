@@ -38,7 +38,7 @@ spec:
       volumes:
         - name: pizza-uploads
           persistentVolumeClaim:
-            claimName: pizza-uploads-pvc
+            claimName: pizza-uploads-pvc-v2
 
 ---
 apiVersion: v1
