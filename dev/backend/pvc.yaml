@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pizza-uploads-pvc
+  namespace: pizza-dev
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: pizza-uploads-pv
+  resources:
+    requests:
+      storage: 5Gi

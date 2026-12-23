@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -15,17 +16,30 @@ spec:
     spec:
       imagePullSecrets:
         - name: ecr-secret
+
       containers:
         - name: pizza-backend
           image: 301142908948.dkr.ecr.us-east-1.amazonaws.com/pizza-backend:17
           imagePullPolicy: Always
+
           ports:
             - containerPort: 8080
+
           envFrom:
             - configMapRef:
                 name: pizza-backend-config
             - secretRef:
                 name: pizza-backend-secret
+
+          volumeMounts:
+            - name: pizza-uploads
+              mountPath: /app/static/uploads
+
+      volumes:
+        - name: pizza-uploads
+          persistentVolumeClaim:
+            claimName: pizza-uploads-pvc
+
 ---
 apiVersion: v1
 kind: Service
@@ -40,3 +54,4 @@ spec:
     - port: 9090
       targetPort: 8080
       protocol: TCP
+
