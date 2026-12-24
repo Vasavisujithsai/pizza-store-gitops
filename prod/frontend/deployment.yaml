@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pizza-frontend
+  namespace: pizza-prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pizza-frontend
+  template:
+    metadata:
+      labels:
+        app: pizza-frontend
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+
+      containers:
+        - name: pizza-frontend
+          image: 301142908948.dkr.ecr.us-east-1.amazonaws.com/pizza-frontend:v3
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          startupProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 10
+            failureThreshold: 12
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pizza-frontend
+  namespace: pizza-prod
+spec:
+  type: ClusterIP
+  selector:
+    app: pizza-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
