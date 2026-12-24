@@ -19,7 +19,7 @@ spec:
 
       containers:
         - name: pizza-backend
-          image: 301142908948.dkr.ecr.us-east-1.amazonaws.com/pizza-backend:17
+          image: 301142908948.dkr.ecr.us-east-1.amazonaws.com/pizza-backend@sha256:8fa963f01af1b9c09e8723b4cf375f3e5300e9b67e3aa6390a0274b7c6ced1f4
           imagePullPolicy: Always
 
           ports:

@@ -18,7 +18,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: pizza-frontend
-          image: 301142908948.dkr.ecr.us-east-1.amazonaws.com/pizza-frontend:v3
+          image: 301142908948.dkr.ecr.us-east-1.amazonaws.com/pizza-frontend@sha256:1f0bf296112c676e1dee82a55dfe48f639dbeca750deebf9bfa159c33e7d88cd
           imagePullPolicy: Always
           ports:
             - containerPort: 80
